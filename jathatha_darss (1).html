@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جذاذة درس — النشاط العلمي — السادس ابتدائي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #F0D060;
+    --gold-dark: #A8890A;
+    --green: #2E7D50;
+    --green-light: #E8F5EE;
+    --green-mid: #4CAF80;
+    --white: #FFFFFF;
+    --off-white: #FAFAF7;
+    --gray-light: #F4F1E8;
+    --gray-mid: #E0D9C8;
+    --text-dark: #1A1A2E;
+    --text-mid: #3A3A5C;
+    --shadow: 0 2px 8px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: #EDE8DA;
+    color: var(--text-dark);
+    direction: rtl;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 18mm 16mm 14mm 16mm;
+    position: relative;
+    box-shadow: 0 6px 40px rgba(0,0,0,0.18);
+  }
+
+  /* ═══════════════ HEADER ═══════════════ */
+  .header {
+    position: relative;
+    background: linear-gradient(135deg, var(--text-dark) 0%, #2C2C4E 60%, var(--green) 100%);
+    border-radius: 10px 10px 0 0;
+    padding: 18px 22px 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(212,175,55,0.12);
+  }
+
+  .header-badge {
+    background: var(--gold);
+    color: var(--text-dark);
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header-center {
+    text-align: center;
+    flex: 1;
+  }
+
+  .header-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.3;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .header-subtitle {
+    font-size: 12px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+  }
+
+  .header-icon {
+    font-size: 38px;
+    line-height: 1;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  }
+
+  /* ═══════════════ IDENTITY CARD ═══════════════ */
+  .identity-card {
+    background: linear-gradient(180deg, #2C2C4E 0%, var(--text-dark) 100%);
+    border-radius: 0 0 10px 10px;
+    padding: 14px 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 18px;
+    margin-bottom: 14px;
+  }
+
+  .id-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .id-label {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .id-value {
+    font-size: 10.5px;
+    color: #E8E8F0;
+    font-weight: 600;
+  }
+
+  .id-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ═══════════════ SECTION TITLES ═══════════════ */
+  .section {
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--text-dark);
+    font-family: 'Tajawal', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 6px 6px 0 0;
+    position: relative;
+  }
+
+  .section-title .num {
+    background: var(--text-dark);
+    color: var(--gold);
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .section-body {
+    background: var(--off-white);
+    border: 1.5px solid var(--gold);
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    padding: 10px 14px;
+  }
+
+  /* ═══════════════ OBJECTIVES ═══════════════ */
+  .obj-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .obj-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-mid);
+    line-height: 1.55;
+  }
+
+  .obj-icon {
+    background: var(--green);
+    color: white;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ═══════════════ MEANS ═══════════════ */
+  .means-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .mean-item {
+    background: var(--green-light);
+    border: 1.5px solid var(--green-mid);
+    border-radius: 6px;
+    padding: 7px 8px;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1.4;
+  }
+
+  .mean-emoji { font-size: 18px; display: block; margin-bottom: 3px; }
+
+  /* ═══════════════ STAGES TABLE ═══════════════ */
+  .stages-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    margin: 0;
+  }
+
+  .stages-table thead tr {
+    background: linear-gradient(90deg, var(--green) 0%, #3A9468 100%);
+    color: white;
+  }
+
+  .stages-table thead th {
+    padding: 8px 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    text-align: center;
+    border: 1px solid var(--green-mid);
+  }
+
+  .stages-table tbody tr:nth-child(even) { background: var(--green-light); }
+  .stages-table tbody tr:nth-child(odd) { background: var(--white); }
+
+  .stages-table tbody tr:hover { background: #D4EEE0; }
+
+  .stages-table td {
+    padding: 7px 9px;
+    border: 1px solid var(--gray-mid);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--text-mid);
+    text-align: right;
+  }
+
+  .stage-label {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--text-dark);
+    font-weight: 800;
+    font-size: 10px;
+    padding: 3px 7px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+
+  .stage-time {
+    text-align: center;
+    font-weight: 800;
+    color: var(--green);
+    font-size: 11px;
+  }
+
+  .bullet {
+    color: var(--gold-dark);
+    font-weight: 900;
+    margin-left: 3px;
+  }
+
+  /* ═══════════════ EVALUATION ═══════════════ */
+  .eval-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .eval-box {
+    border-radius: 7px;
+    padding: 9px 12px;
+  }
+
+  .eval-box.extension {
+    background: linear-gradient(135deg, #EEF4FF, #DDE8FF);
+    border: 1.5px solid #7099D4;
+  }
+
+  .eval-box.formative {
+    background: linear-gradient(135deg, var(--green-light), #D0EEE2);
+    border: 1.5px solid var(--green-mid);
+  }
+
+  .eval-box-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .eval-box.extension .eval-box-title { color: #3A5FAA; }
+  .eval-box.formative .eval-box-title { color: var(--green); }
+
+  .eval-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .eval-box ul li {
+    font-size: 10px;
+    color: var(--text-mid);
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    line-height: 1.5;
+  }
+
+  .eval-box ul li::before {
+    content: '◆';
+    font-size: 7px;
+    color: inherit;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ═══════════════ FOOTER ═══════════════ */
+  .footer {
+    margin-top: 14px;
+    border-top: 2px solid var(--gold);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-author {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .footer-author span {
+    color: var(--green);
+  }
+
+  .footer-logo {
+    font-family: 'Cairo', sans-serif;
+    font-size: 9px;
+    color: #888;
+    text-align: left;
+    line-height: 1.6;
+  }
+
+  .footer-seal {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(212,175,55,0.5);
+  }
+
+  /* ═══════════════ DECORATIVE STRIPE ═══════════════ */
+  .stripe {
+    height: 5px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--gold) 50%, var(--green) 100%);
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+
+  /* ═══════════════ PRINT ═══════════════ */
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      padding: 2cm 1.8cm 1.5cm 1.8cm;
+      box-shadow: none;
+      width: 210mm;
+      min-height: 297mm;
+    }
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-icon">🔬</div>
+    <div class="header-center">
+      <div class="header-title">جذاذة درس — النشاط العلمي</div>
+      <div class="header-subtitle">المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والرياضة</div>
+    </div>
+    <div class="header-badge">السادس ابتدائي</div>
+  </div>
+
+  <!-- IDENTITY CARD -->
+  <div class="identity-card">
+    <div class="id-item">
+      <span class="id-dot"></span>
+      <span class="id-label">المادة:</span>
+      <span class="id-value">النشاط العلمي</span>
+    </div>
+    <div class="id-item">
+      <span class="id-dot"></span>
+      <span class="id-label">المستوى:</span>
+      <span class="id-value">السادس ابتدائي</span>
+    </div>
+    <div class="id-item">
+      <span class="id-dot"></span>
+      <span class="id-label">الوحدة:</span>
+      <span class="id-value">الوحدة الثانية</span>
+    </div>
+    <div class="id-item">
+      <span class="id-dot"></span>
+      <span class="id-label">الدورة:</span>
+      <span class="id-value">الدورة الأولى</span>
+    </div>
+    <div class="id-item">
+      <span class="id-dot"></span>
+      <span class="id-label">عنوان الدرس:</span>
+      <span class="id-value">الطاقة في حياتنا</span>
+    </div>
+    <div class="id-item">
+      <span class="id-dot"></span>
+      <span class="id-label">المدة:</span>
+      <span class="id-value">45 دقيقة</span>
+    </div>
+  </div>
+
+  <div class="stripe"></div>
+
+  <!-- SECTION 1 : OBJECTIVES -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">①</span>
+      الكفايات والأهداف التعليمية
+    </div>
+    <div class="section-body">
+      <ul class="obj-list">
+        <li>
+          <span class="obj-icon">✓</span>
+          <span>يُعرِّف المتعلم مفهوم الطاقة ويُميِّز بين أشكالها المختلفة (حرارية، ميكانيكية، كهربائية، ضوئية).</span>
+        </li>
+        <li>
+          <span class="obj-icon">✓</span>
+          <span>يستكشف مصادر الطاقة المتجددة وغير المتجددة ويقارن بينها مستنداً إلى أمثلة من محيطه.</span>
+        </li>
+        <li>
+          <span class="obj-icon">✓</span>
+          <span>يُحلِّل أهمية ترشيد استهلاك الطاقة في الحياة اليومية وأثره على البيئة.</span>
+        </li>
+        <li>
+          <span class="obj-icon">✓</span>
+          <span>يُنجز تجربة بسيطة تُبيِّن تحوّل الطاقة من شكل إلى آخر ويصوغ استنتاجاً علمياً سليماً.</span>
+        </li>
+        <li>
+          <span class="obj-icon">✓</span>
+          <span>يُقدِّر أهمية الطاقات المتجددة في المغرب (مشروع نور، طاقة الرياح) ويربطها بمسار التنمية المستدامة.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 2 : MEANS -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">②</span>
+      الوسائل الديداكتيكية والمعينات البيداغوجية
+    </div>
+    <div class="section-body">
+      <div class="means-grid">
+        <div class="mean-item"><span class="mean-emoji">📗</span>الكتاب المدرسي<br>المقرر</div>
+        <div class="mean-item"><span class="mean-emoji">🖼️</span>صور وبطاقات<br>مصادر الطاقة</div>
+        <div class="mean-item"><span class="mean-emoji">🔦</span>أدوات التجربة<br>(بطاريات، مصباح)</div>
+        <div class="mean-item"><span class="mean-emoji">📽️</span>عرض تقديمي<br>PowerPoint</div>
+        <div class="mean-item"><span class="mean-emoji">🗺️</span>خريطة مشاريع<br>الطاقة بالمغرب</div>
+        <div class="mean-item"><span class="mean-emoji">✂️</span>بطاقات التصنيف<br>التفاعلية</div>
+        <div class="mean-item"><span class="mean-emoji">📋</span>ورقة التقويم<br>التكويني</div>
+        <div class="mean-item"><span class="mean-emoji">💻</span>السبورة التفاعلية<br>/ اللوحة الرقمية</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 : STAGES TABLE -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">③</span>
+      جدول المراحل التعليمية
+    </div>
+    <div class="section-body" style="padding: 0; overflow: hidden; border-radius: 0 0 6px 6px;">
+      <table class="stages-table">
+        <thead>
+          <tr>
+            <th style="width:16%">المرحلة</th>
+            <th style="width:33%">دور الأستاذ(ة)</th>
+            <th style="width:33%">دور المتعلم(ة)</th>
+            <th style="width:10%">المدة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="stage-label">الانطلاق</span><br>
+              وضعية المشكلة
+            </td>
+            <td>
+              <span class="bullet">◦</span> يعرض صور لانقطاع الكهرباء وتوقف المصانع.<br>
+              <span class="bullet">◦</span> يطرح السؤال الإشكالي: <em>«ماذا يحدث لو نفدت الطاقة؟»</em><br>
+              <span class="bullet">◦</span> يُوجِّه النقاش لاستدراج التمثلات السابقة.
+            </td>
+            <td>
+              <span class="bullet">◦</span> يُلاحظ الصور ويُعبِّر عن ملاحظاته بجمل مفيدة.<br>
+              <span class="bullet">◦</span> يُشارك بتمثلاته حول مفهوم الطاقة.<br>
+              <span class="bullet">◦</span> يُصوغ تساؤلات أولية.
+            </td>
+            <td class="stage-time">7 د</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="stage-label">البناء</span><br>
+              الاستكشاف والتعلم
+            </td>
+            <td>
+              <span class="bullet">◦</span> يُقدِّم أشكال الطاقة مع أمثلة مصورة.<br>
+              <span class="bullet">◦</span> يُشرف على تجربة تحوُّل الطاقة الكهربائية إلى ضوئية وحرارية.<br>
+              <span class="bullet">◦</span> يُقارن مصادر الطاقة المتجددة وغير المتجددة.<br>
+              <span class="bullet">◦</span> يعرض مشاريع الطاقة المتجددة بالمغرب (نور ورزازات).
+            </td>
+            <td>
+              <span class="bullet">◦</span> يُصنِّف البطاقات على لوحة التصنيف الجماعية.<br>
+              <span class="bullet">◦</span> يُجري التجربة بإشراف الأستاذ(ة) ويُسجِّل المشاهدات.<br>
+              <span class="bullet">◦</span> يُناقش مع المجموعة ويصوغ الاستنتاجات.<br>
+              <span class="bullet">◦</span> يُكمل الجدول المقارن في دفتر الأنشطة.
+            </td>
+            <td class="stage-time">25 د</td>
+          </tr>
+          <tr>
+            <td>
+              <span class="stage-label">التقويم</span><br>
+              والترسيخ
+            </td>
+            <td>
+              <span class="bullet">◦</span> يُصحِّح التمثلات الخاطئة ويُقدِّم التغذية الراجعة.<br>
+              <span class="bullet">◦</span> يُكلِّف المتعلمين بتمارين تطبيقية مُتدرِّجة.<br>
+              <span class="bullet">◦</span> يُوزِّع ورقة التقويم التكويني.
+            </td>
+            <td>
+              <span class="bullet">◦</span> يُنجز التمارين التطبيقية بصورة فردية.<br>
+              <span class="bullet">◦</span> يُعيد صياغة الخلاصة بأسلوبه الخاص.<br>
+              <span class="bullet">◦</span> يُجيب على أسئلة التقويم الكتابي.
+            </td>
+            <td class="stage-time">13 د</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4 : EVALUATION & EXTENSION -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">④</span>
+      الامتداد والتقويم التكويني
+    </div>
+    <div class="section-body">
+      <div class="eval-grid">
+        <div class="eval-box extension">
+          <div class="eval-box-title">🔭 الامتداد والتعزيز</div>
+          <ul>
+            <li>إنجاز بحث حول أكبر مشاريع الطاقة الشمسية في إفريقيا.</li>
+            <li>رسم خارطة مفاهيمية تربط أشكال الطاقة بمصادرها.</li>
+            <li>ربط درس الطاقة بالتربية البيئية ومفهوم الاحتباس الحراري.</li>
+            <li>تصميم نموذج لألواح شمسية مصغّرة باستخدام مواد مُعاد تدويرها.</li>
+          </ul>
+        </div>
+        <div class="eval-box formative">
+          <div class="eval-box-title">📊 التقويم التكويني</div>
+          <ul>
+            <li>بطاقة أسئلة شفهية: سؤال لكل متعلم بصفة عشوائية.</li>
+            <li>تمرين تصنيف (متجددة / غير متجددة) في دفتر الأنشطة.</li>
+            <li>تحديد مواطن الضعف وتقديم دعم فوري للمتعثرين.</li>
+            <li>رصد نتائج التقويم في شبكة المتابعة الفردية.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-author">
+      <span>من إعداد: ذ(ة).</span> محمد أمين الشرقاوي
+    </div>
+    <div class="footer-seal">🏫</div>
+    <div class="footer-logo">
+      المنهاج الدراسي المغربي<br>
+      السنة الدراسية 2025 / 2026
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
